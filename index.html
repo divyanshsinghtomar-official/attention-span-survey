@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Survey: Shortened Attention Span</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+    background: linear-gradient(135deg, #e0e7ff 0%, #f0f4ff 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+  .container { max-width: 720px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: white;
+    padding: 32px 40px;
+    border-radius: 16px 16px 0 0;
+  }
+  .header h1 { font-size: 28px; margin-bottom: 8px; }
+  .header p { opacity: 0.9; font-size: 15px; line-height: 1.5; }
+  .header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-top: 12px;
+  }
+  .form-body {
+    background: white;
+    padding: 32px 40px;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+  .section {
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px; height: 24px;
+    background: #4f46e5;
+    color: white;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .section-desc {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 16px;
+    margin-left: 32px;
+  }
+  .field { margin-bottom: 18px; }
+  .field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 6px;
+  }
+  .field label .req { color: #ef4444; margin-left: 2px; }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    background: #fafafa;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+    background: white;
+  }
+  .field textarea { min-height: 80px; resize: vertical; }
+  .radio-group, .checkbox-group { margin-top: 4px; }
+  .radio-option, .checkbox-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    margin-bottom: 4px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .radio-option:hover, .checkbox-option:hover { background: #f3f4f6; }
+  .radio-option input, .checkbox-option input {
+    width: auto;
+    accent-color: #4f46e5;
+    flex-shrink: 0;
+  }
+  .radio-option label, .checkbox-option label {
+    margin-bottom: 0;
+    cursor: pointer;
+    font-weight: 400;
+    font-size: 14px;
+  }
+  .inline-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .inline-fields-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(79,70,229,0.3);
+  }
+  .submit-btn:active { transform: translateY(0); }
+  .note {
+    text-align: center;
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 12px;
+  }
+  @media (max-width: 600px) {
+    .header, .form-body { padding: 24px 20px; }
+    .inline-fields, .inline-fields-3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Survey on Shortened Attention Span</h1>
+    <p>This study aims to understand the causes of shortened attention spans among students and identify effective solutions. Your honest responses will help us analyze this growing concern and propose meaningful strategies.</p>
+    <span class="badge">Estimated time: 5–7 minutes</span>
+  </div>
+
+  <form class="form-body" id="surveyForm" action="#" method="post">
+
+    <!-- SECTION A: Personal Info -->
+    <div class="section">
+      <div class="section-title"><span class="num">1</span> Personal Information</div>
+      <div class="section-desc">Basic details about you.</div>
+
+      <div class="inline-fields">
+        <div class="field">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" name="full_name" required placeholder="e.g. Juan Dela Cruz">
+        </div>
+        <div class="field">
+          <label>Age <span class="req">*</span></label>
+          <input type="number" name="age" min="10" max="30" required placeholder="e.g. 17">
+        </div>
+      </div>
+
+      <div class="inline-fields-3">
+        <div class="field">
+          <label>Grade / Year Level <span class="req">*</span></label>
+          <select name="year_level" required>
+            <option value="">-- Select --</option>
+            <option value="Grade 7">Grade 7</option>
+            <option value="Grade 8">Grade 8</option>
+            <option value="Grade 9">Grade 9</option>
+            <option value="Grade 10">Grade 10</option>
+            <option value="Grade 11">Grade 11</option>
+            <option value="Grade 12">Grade 12</option>
+            <option value="College 1st Year">College 1st Year</option>
+            <option value="College 2nd Year">College 2nd Year</option>
+            <option value="College 3rd Year">College 3rd Year</option>
+            <option value="College 4th Year">College 4th Year</option>
+            <option value="Graduate">Graduate</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Section / Strand / Course <span class="req">*</span></label>
+          <input type="text" name="section" required placeholder="e.g. STEM A, ICT B">
+        </div>
+        <div class="field">
+          <label>Sex <span class="req">*</span></label>
+          <select name="sex" required>
+            <option value="">-- Select --</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Prefer not to say">Prefer not to say</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION B: Attention & Focus Patterns -->
+    <div class="section">
+      <div class="section-title"><span class="num">2</span> Attention &amp; Focus Patterns</div>
+      <div class="section-desc">Help us understand your current attention habits.</div>
+
+      <div class="field">
+        <label>On a typical day, how long can you focus on one task without getting distracted? <span class="req">*</span></label>
+        <select name="focus_duration" required>
+          <option value="">-- Select --</option>
+          <option value="Less than 5 minutes">Less than 5 minutes</option>
+          <option value="5–10 minutes">5–10 minutes</option>
+          <option value="10–20 minutes">10–20 minutes</option>
+          <option value="20–40 minutes">20–40 minutes</option>
+          <option value="40 minutes – 1 hour">40 minutes – 1 hour</option>
+          <option value="More than 1 hour">More than 1 hour</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>How often do you find yourself unable to finish a task because you lost focus? <span class="req">*</span></label>
+        <select name="lose_focus_frequency" required>
+          <option value="">-- Select --</option>
+          <option value="Almost never">Almost never</option>
+          <option value="Sometimes (1–2 times a week)">Sometimes (1–2 times a week)</option>
+          <option value="Often (3–5 times a week)">Often (3–5 times a week)</option>
+          <option value="Very often (daily)">Very often (daily)</option>
+          <option value="Almost constantly">Almost constantly</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>When studying or doing schoolwork, what do you usually do?</label>
+        <select name="study_habit">
+          <option value="">-- Select --</option>
+          <option value="Focus completely with no distractions">Focus completely with no distractions</option>
+          <option value="Study with music or background noise">Study with music or background noise</option>
+          <option value="Study while checking social media intermittently">Study while checking social media intermittently</option>
+          <option value="Study with TV / video playing in the background">Study with TV / video playing in the background</option>
+          <option value="Switch between multiple tabs and activities">Switch between multiple tabs and activities</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- SECTION C: Root Causes (Why can't they focus) -->
+    <div class="section">
+      <div class="section-title"><span class="num">3</span> Root Causes — Why Can't You Focus?</div>
+      <div class="section-desc">Select all the reasons you believe contribute to your shortened attention span.</div>
+
+      <div class="field">
+        <label>Which of these factors affect your ability to focus? (Select all that apply) <span class="req">*</span></label>
+        <div class="checkbox-group">
+          <div class="checkbox-option"><input type="checkbox" name="causes" value="Social media (TikTok, Instagram, Facebook, etc.)"> <label>Social media (TikTok, Instagram, Facebook, etc.)</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="causes" value="Excessive screen time / gadget use"> <label>Excessive screen time / gadget use</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="causes" value="Lack of sleep or poor sleep quality"> <label>Lack of sleep or poor sleep quality</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="causes" value="Stress or anxiety about academics"> <label>Stress or anxiety about academics</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="causes" value="Information overload (too much content at once)"> <label>Information overload (too much content at once)</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="causes" value="Boring or unengaging lessons / teaching style"> <label>Boring or unengaging lessons / teaching style</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="causes" value="Multitasking (doing many things at once)"> <label>Multitasking (doing many things at once)</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="causes" value="Poor time management / procrastination"> <label>Poor time management / procrastination</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="causes" value="Environmental distractions (noise, people, location)"> <label>Environmental distractions (noise, people, location)</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="causes" value="Health issues (eye strain, headaches, ADHD, etc.)"> <label>Health issues (eye strain, headaches, ADHD, etc.)</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="causes" value="Lack of interest in the subject matter"> <label>Lack of interest in the subject matter</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="causes" value="Notifications / phone alerts constantly interrupting"> <label>Notifications / phone alerts constantly interrupting</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="causes" value="Video / short-form content rewiring attention span"> <label>Video / short-form content rewiring attention span</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="causes" value="Other"> <label>Other</label></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>What do you think is the SINGLE biggest reason you lose focus? <span class="req">*</span></label>
+        <textarea name="biggest_reason" required placeholder="Describe in your own words what you believe affects your focus the most..." rows="3"></textarea>
+      </div>
+
+      <div class="field">
+        <label>How many hours per day do you spend on social media / entertainment apps? <span class="req">*</span></label>
+        <select name="screen_time" required>
+          <option value="">-- Select --</option>
+          <option value="Less than 1 hour">Less than 1 hour</option>
+          <option value="1–2 hours">1–2 hours</option>
+          <option value="2–4 hours">2–4 hours</option>
+          <option value="4–6 hours">4–6 hours</option>
+          <option value="6–8 hours">6–8 hours</option>
+          <option value="More than 8 hours">More than 8 hours</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- SECTION D: Current Coping Strategies -->
+    <div class="section">
+      <div class="section-title"><span class="num">4</span> Current Coping Strategies</div>
+      <div class="section-desc">What do you currently do to manage or overcome your attention difficulties?</div>
+
+      <div class="field">
+        <label>What strategies do you currently use to improve your focus? (Select all that apply) <span class="req">*</span></label>
+        <div class="checkbox-group">
+          <div class="checkbox-option"><input type="checkbox" name="strategies" value="Using a timer / Pomodoro technique"> <label>Using a timer / Pomodoro technique</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="strategies" value="Turning off notifications / Do Not Disturb mode"> <label>Turning off notifications / Do Not Disturb mode</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="strategies" value="Listening to focus music / white noise / lo-fi"> <label>Listening to focus music / white noise / lo-fi</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="strategies" value="Taking short breaks between tasks"> <label>Taking short breaks between tasks</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="strategies" value="To-do lists / planners / scheduling"> <label>To-do lists / planners / scheduling</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="strategies" value="Studying in a quiet / designated space"> <label>Studying in a quiet / designated space</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="strategies" value="Setting specific goals before studying"> <label>Setting specific goals before studying</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="strategies" value="Limiting social media usage (app blockers, timers)"> <label>Limiting social media usage (app blockers, timers)</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="strategies" value="Exercise or physical activity before studying"> <label>Exercise or physical activity before studying</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="strategies" value="Mindfulness / meditation"> <label>Mindfulness / meditation</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="strategies" value="Studying with friends / group study"> <label>Studying with friends / group study</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="strategies" value="Changing my study environment frequently"> <label>Changing my study environment frequently</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="strategies" value="I haven't tried any strategies"> <label>I haven't tried any strategies</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="strategies" value="Other"> <label>Other</label></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Which strategy has worked BEST for you so far? <span class="req">*</span></label>
+        <textarea name="best_strategy" required placeholder="Tell us what helped you the most and why..." rows="2"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Have you ever sought help for attention or focus issues from any of these?</label>
+        <select name="sought_help">
+          <option value="">-- Select --</option>
+          <option value="No, never">No, never</option>
+          <option value="Teacher / guidance counselor">Teacher / guidance counselor</option>
+          <option value="Parent / guardian">Parent / guardian</option>
+          <option value="Friend / peer">Friend / peer</option>
+          <option value="Mental health professional">Mental health professional</option>
+          <option value="Online resources / self-help">Online resources / self-help</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- SECTION E: Proposed Solutions -->
+    <div class="section">
+      <div class="section-title"><span class="num">5</span> Proposed Solutions — Your Ideas</div>
+      <div class="section-desc">What do you think could help students like you overcome shortened attention spans?</div>
+
+      <div class="field">
+        <label>What changes at the SCHOOL LEVEL could help improve student focus? (Select all that apply)</label>
+        <div class="checkbox-group">
+          <div class="checkbox-option"><input type="checkbox" name="school_solutions" value="More interactive and engaging lessons"> <label>More interactive and engaging lessons</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="school_solutions" value="Shorter lecture periods with breaks in between"> <label>Shorter lecture periods with breaks in between</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="school_solutions" value="More hands-on / project-based activities"> <label>More hands-on / project-based activities</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="school_solutions" value="Phone-free classrooms or designated no-phone zones"> <label>Phone-free classrooms or designated no-phone zones</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="school_solutions" value="Focus / mindfulness programs integrated into curriculum"> <label>Focus / mindfulness programs integrated into curriculum</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="school_solutions" value="Counseling and mental health support"> <label>Counseling and mental health support</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="school_solutions" value="Well-ventilated, comfortable classrooms"> <label>Well-ventilated, comfortable classrooms</label></div>
+          <div class="checkbox-option"><input type="checkbox" name="school_solutions" value="Other"> <label>Other</label></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>What changes at the PERSONAL LEVEL have helped or could help you focus better? <span class="req">*</span></label>
+        <textarea name="personal_solutions" required placeholder="e.g. limiting phone use, better sleep schedule, exercise, meditation, etc." rows="3"></textarea>
+      </div>
+
+      <div class="field">
+        <label>If we could design a solution to help students focus better, what would YOU recommend? <span class="req">*</span></label>
+        <textarea name="recommendation" required placeholder="Any idea — big or small. An app? A classroom policy? A daily habit? A tool?" rows="3"></textarea>
+      </div>
+    </div>
+
+    <!-- SECTION F: Self-Assessment -->
+    <div class="section">
+      <div class="section-title"><span class="num">6</span> Self-Assessment</div>
+      <div class="section-desc">A quick self-reflection on the topic.</div>
+
+      <div class="field">
+        <label>Do you believe your attention span has gotten shorter compared to 2–3 years ago? <span class="req">*</span></label>
+        <select name="attention_change" required>
+          <option value="">-- Select --</option>
+          <option value="Yes, significantly shorter">Yes, significantly shorter</option>
+          <option value="Yes, slightly shorter">Yes, slightly shorter</option>
+          <option value="About the same">About the same</option>
+          <option value="No, it has improved">No, it has improved</option>
+          <option value="I'm not sure">I'm not sure</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>On a scale of 1 to 5, how concerned are you about your attention span? <span class="req">*</span></label>
+        <select name="concern_level" required>
+          <option value="">-- Select --</option>
+          <option value="1 — Not concerned at all">1 — Not concerned at all</option>
+          <option value="2 — Slightly concerned">2 — Slightly concerned</option>
+          <option value="3 — Moderately concerned">3 — Moderately concerned</option>
+          <option value="4 — Very concerned">4 — Very concerned</option>
+          <option value="5 — Extremely concerned">5 — Extremely concerned</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="submit" class="submit-btn">Submit Survey</button>
+    <p class="note">Your responses will be kept confidential and used only for academic research purposes.</p>
+  </form>
+</div>
+</body>
+</html>
